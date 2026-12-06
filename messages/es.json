@@ -29,7 +29,7 @@
   "stats_games": "Partidas",
   "stats_guesses": "Aciertos",
   "prompt_title": "¡Acierta cual es el carro protagonista de World of Tanks!",
-  "prompt_content": "Escribe cualquier vehículo entre nivel 8 y 10 para empezar",
+  "prompt_content": "Escribe cualquier vehículo entre nivel 8 y 11 para empezar",
   "prompt_placeholder": "Escribe el nombre del vehículo...",
   "victory": "Victoria",
   "victory_nextTank": "Siguiente carro en",

@@ -29,7 +29,7 @@
   "stats_games": "Игры",
   "stats_guesses": "Попытки",
   "prompt_title": "Угадай сегодняшнюю технику World of Tanks!",
-  "prompt_content": "Введи название любой техники 8-10 уровня, чтобы начать",
+  "prompt_content": "Введи название любой техники 8-11 уровня, чтобы начать",
   "prompt_placeholder": "Введи название техники...",
   "victory": "Победа",
   "victory_nextTank": "Следующий танк через",

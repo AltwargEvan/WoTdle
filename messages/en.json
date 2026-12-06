@@ -29,7 +29,7 @@
   "stats_games": "Games",
   "stats_guesses": "Guesses",
   "prompt_title": "Guess today's World of Tanks vehicle!",
-  "prompt_content": "Type any vehicle tier 8 - 10 to begin",
+  "prompt_content": "Type any vehicle tier 8 - 11 to begin",
   "prompt_placeholder": "Type vehicle name...",
   "victory": "Victory",
   "victory_nextTank": "Next tank in",
