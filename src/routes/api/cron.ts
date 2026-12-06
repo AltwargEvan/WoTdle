@@ -8,7 +8,10 @@ import { sendDiscordCronErrorNotification } from "@/server/discord";
 import { dateString } from "@/utils/dateutils";
 import * as diacritics from "diacritics";
 
-const RUOnlyTanks = ["SU-122V", "K-91 Version II"];
+const MIN_TIER = 8;
+const MAX_TIER = 11;
+
+const RUOnlyTanks =["SU-122V", "K-91 Version II"];
 
 // Review lower tiered tanks on this list
 const MimicTanks = [
@@ -70,14 +73,28 @@ export async function GET({ request }: APIEvent) {
     const storedVehicleData = await supabaseClient
       .from("vehicle_data_v2")
       .select("*")
-      .gte("tier", 8);
-    processedVehicles = new Array(11);
+      .gte("tier", MIN_TIER);
+    processedVehicles = new Array(MAX_TIER + 1);
     storedVehicleData.data?.forEach((dset) => {
       processedVehicles[dset.tier] = dset.data as Vehicle[];
     });
   }
 
-  const tier = randomIntFromInterval(8, 10);
+  // Only pick from tiers that actually have vehicles (e.g. tier 11 may not be in the API yet)
+  const availableTiers = Array.from(
+    { length: MAX_TIER - MIN_TIER + 1 },
+    (_, i) => MIN_TIER + i
+  ).filter((t) => (processedVehicles[t]?.length ?? 0) > 0);
+  if (availableTiers.length === 0) {
+    console.error("No vehicle data available for tank of day selection");
+    return Response.json(
+      { success: false, reason: "no vehicle data available" },
+      { status: 500 }
+    );
+  }
+
+  const tier =
+    availableTiers[randomIntFromInterval(0, availableTiers.length - 1)];
   const index = randomIntFromInterval(0, processedVehicles[tier].length - 1);
   const tankOfDay = processedVehicles[tier][index];
 

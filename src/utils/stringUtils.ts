@@ -9,6 +9,7 @@ const map = [
   "VIII",
   "IX",
   "X",
+  "XI",
 ] as const;
 
 export const romanize = (number: number) => map[number - 1];
